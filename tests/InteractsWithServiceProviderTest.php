@@ -961,6 +961,14 @@ class InteractsWithServiceProviderTest extends TestCase
         $this->assertHasCommandParameters('test-command');
     }
 
+    public function test_assert_command_has_parameter_fails_if_command_is_not_registered(): void
+    {
+        $this->expectException(AssertionFailedError::class);
+        $this->expectExceptionMessage("The 'invalid' command is not registered.");
+
+        $this->assertHasCommandParameters('invalid', '--option');
+    }
+
     public function test_assert_command_has_parameter_with_option(): void
     {
         $this->app->register(new class($this->app) extends ServiceProvider
