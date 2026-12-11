@@ -89,4 +89,36 @@ class InteractsWithAuthorizationTest extends TestCase
 
         $this->assertUserCant(new GenericUser([]), 'test_gate', 'bar');
     }
+
+    public function test_assert_can_fails_with_array_ability(): void
+    {
+        $this->expectException(AssertionFailedError::class);
+        $this->expectExceptionMessage("The 'test_gate, test_guest_gate' ability is not authorized.");
+
+        $this->assertCan(['test_gate', 'test_guest_gate'], 'foo');
+    }
+
+    public function test_assert_cannot_fails_with_array_ability(): void
+    {
+        $this->expectException(AssertionFailedError::class);
+        $this->expectExceptionMessage("The 'test_guest_gate, test_guest_gate' ability is authorized.");
+
+        $this->assertCannot(['test_guest_gate', 'test_guest_gate'], 'bar');
+    }
+
+    public function test_assert_user_can_fails_with_array_ability(): void
+    {
+        $this->expectException(AssertionFailedError::class);
+        $this->expectExceptionMessage("The 'test_gate' ability is not authorized.");
+
+        $this->assertUserCan(new GenericUser([]), ['test_gate'], 'foo');
+    }
+
+    public function test_assert_user_cannot_fails_with_array_ability(): void
+    {
+        $this->expectException(AssertionFailedError::class);
+        $this->expectExceptionMessage("The 'test_gate' ability is authorized.");
+
+        $this->assertUserCannot(new GenericUser([]), ['test_gate'], 'bar');
+    }
 }
