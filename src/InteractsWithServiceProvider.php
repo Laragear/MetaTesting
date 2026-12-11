@@ -405,8 +405,12 @@ trait InteractsWithServiceProvider
             static::fail('No command parameters were provided.');
         }
 
+        $commands = $this->app->make(ConsoleKernel::class)->all();
+
+        static::assertThat($commands, static::arrayHasKey($alias), "The '$alias' command is not registered.");
+
         /** @var \Illuminate\Console\Command $command */
-        $command = $this->app->make(ConsoleKernel::class)->all()[$alias];
+        $command = $commands[$alias];
 
         foreach ($parameters as $parameter) {
             static::assertThat(
