@@ -64,6 +64,31 @@ class InteractsWithFormRequestsTest extends TestCase
         $this->formRequest->assertAllowed();
     }
 
+    public function test_assert_allowed_does_not_throw_validation_exception_if_validation_fails(): void
+    {
+        $this->formRequest->getFormRequest()->request->set('foo', 'not_bar');
+
+        $this->formRequest->assertAllowed();
+    }
+
+    public function test_assert_denied_does_not_throw_validation_exception_if_validation_fails(): void
+    {
+        $this->formRequest->getFormRequest()->request->set('foo', 'not_bar');
+        $this->formRequest->getFormRequest()->request->set('deny', true);
+
+        $this->formRequest->assertDenied();
+    }
+
+    public function test_assert_denied_fails_if_authorized_and_validation_fails(): void
+    {
+        $this->formRequest->getFormRequest()->request->set('foo', 'not_bar');
+
+        $this->expectException(AssertionFailedError::class);
+        $this->expectExceptionMessage("The Form Request 'Tests\Http\Requests\TestFormRequest' passes authorization.");
+
+        $this->formRequest->assertDenied();
+    }
+
     public function test_assert_denied(): void
     {
         $this->formRequest->getFormRequest()->request->set('deny', true);
