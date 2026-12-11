@@ -35,6 +35,8 @@ trait InteractsWithEloquentBuilder
 
             unset(PendingBuilderTestProxy::$originalBuilders[$model]);
         }
+
+        unset(PendingBuilderTestProxy::$builders[$model]);
     }
 
     /**
