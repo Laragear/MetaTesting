@@ -257,7 +257,7 @@ public function test_builder()
 
 ### Pipeline
 
-The `InteractsWithPipeline` trait allows to test and ensure pipes on the pipelines work as expected.
+The `InteractsWithPipelines` trait allows to test and ensure pipes on the pipelines work as expected.
 
 You may use this to test pipelines as a whole, ensuring the pipe order never changes, or test pipes in isolation by mocking services it requires to work. Alternatively, you may also mock the _passable_ to test if some methods are called.
 
@@ -308,13 +308,13 @@ public function test_pipeline()
 - There are no singletons using a stale application instance.
 - There are no singletons using a stale config instance.
 - There are no singletons using a stale request instance.
-- There are no static properties being written.
+- The only static properties written are the Eloquent builder mocks of `mockQueryFor()`, which exist only while a test runs and are restored when it ends.
 
 There should be no problems using this package with Laravel Octane.
 
 ## Security
 
-If you discover any security-related issues, issue a [Security Advisory](https://github.com/Laragear/Banpay/security/advisories/new).
+If you discover any security-related issues, issue a [Security Advisory](https://github.com/Laragear/MetaTesting/security/advisories/new).
 
 # License
 
