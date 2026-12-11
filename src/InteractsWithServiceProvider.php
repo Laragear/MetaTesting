@@ -434,7 +434,7 @@ trait InteractsWithServiceProvider
                     || $event->description === $task;
             });
 
-        static::assertThat($contains, static::isTrue(), "The '$task' is has not been scheduled.");
+        static::assertThat($contains, static::isTrue(), "The '$task' has not been scheduled.");
     }
 
     /**
@@ -452,7 +452,7 @@ trait InteractsWithServiceProvider
                 });
         });
 
-        static::assertThat($contains, static::isTrue(), "The '$task' is not scheduled to run at '$date'.");
+        static::assertThat($contains, static::isTrue(), "The '$task' is not scheduled to run at '{$date->format('Y-m-d H:i:s')}'.");
     }
 
     /**

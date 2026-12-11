@@ -1054,7 +1054,7 @@ class InteractsWithServiceProviderTest extends TestCase
         });
 
         $this->expectException(AssertionFailedError::class);
-        $this->expectExceptionMessage("The 'Invalid' is has not been scheduled");
+        $this->expectExceptionMessage("The 'Invalid' has not been scheduled");
 
         $this->assertHasScheduledTask(\Invalid::class);
     }
@@ -1075,7 +1075,7 @@ class InteractsWithServiceProviderTest extends TestCase
         });
 
         $this->expectException(AssertionFailedError::class);
-        $this->expectExceptionMessage("The 'test:invalid' is has not been scheduled");
+        $this->expectExceptionMessage("The 'test:invalid' has not been scheduled");
 
         $this->assertHasScheduledTask('test:invalid');
     }
@@ -1115,7 +1115,7 @@ class InteractsWithServiceProviderTest extends TestCase
         });
 
         $this->expectException(AssertionFailedError::class);
-        $this->expectExceptionMessage("The 'Invalid' is has not been scheduled");
+        $this->expectExceptionMessage("The 'Invalid' has not been scheduled");
 
         $this->assertScheduledTaskRunsAt(\Invalid::class, Carbon::now()->weekday(Carbon::SUNDAY)->setTime(9, 0));
     }
@@ -1136,7 +1136,7 @@ class InteractsWithServiceProviderTest extends TestCase
         });
 
         $this->expectException(AssertionFailedError::class);
-        $this->expectExceptionMessage("The 'test:invalid' is has not been scheduled");
+        $this->expectExceptionMessage("The 'test:invalid' has not been scheduled");
 
         $this->assertScheduledTaskRunsAt('test:invalid', Carbon::now()->weekday(Carbon::SUNDAY)->setTime(9, 0));
     }
@@ -1181,6 +1181,26 @@ class InteractsWithServiceProviderTest extends TestCase
         $this->expectExceptionMessage("The 'test:job' is not scheduled to run at '2019-12-29 10:00:00'.");
 
         $this->assertScheduledTaskRunsAt('test:job', Carbon::create(2019, 12, 29, 10));
+    }
+
+    public function test_assert_scheduled_task_at_date_fails_with_native_date_time(): void
+    {
+        $this->app->register(new class($this->app) extends ServiceProvider
+        {
+            use BootHelpers;
+
+            public function boot(): void
+            {
+                $this->withSchedule(static function (Schedule $schedule): void {
+                    $schedule->job(\Job::class)->sundays()->at('09:00');
+                });
+            }
+        });
+
+        $this->expectException(AssertionFailedError::class);
+        $this->expectExceptionMessage("The 'Job' is not scheduled to run at '2019-12-29 09:20:00'.");
+
+        $this->assertScheduledTaskRunsAt(\Job::class, new \DateTime('2019-12-29 09:20:00'));
     }
 
     public function test_assert_scheduled_task_at_date_between(): void
