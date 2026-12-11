@@ -88,6 +88,8 @@ class PendingTestFormRequest
             $form = get_class($this->formRequest);
 
             PHPUnit::fail("The Form Request '$form' fails authorization.");
+        } catch (ValidationException) {
+            // Authorization runs before validation, so reaching validation means it was allowed.
         }
 
         return $this;
@@ -104,6 +106,8 @@ class PendingTestFormRequest
             $this->resolveValidation();
         } catch (AuthorizationException) {
             return $this;
+        } catch (ValidationException) {
+            // Authorization passed, since validation runs after it.
         }
 
         $form = get_class($this->formRequest);
