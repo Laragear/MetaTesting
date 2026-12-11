@@ -105,7 +105,7 @@ class InteractsWithServiceProviderTest extends TestCase
     public function test_assert_has_driver_fails_if_driver_is_not_instance_of_class(): void
     {
         $this->expectException(AssertionFailedError::class);
-        $this->expectExceptionMessage("The the driver 'web' is not an instance of 'Illuminate\Support\Fluent'.");
+        $this->expectExceptionMessage("The driver 'web' is not an instance of 'Illuminate\Support\Fluent'.");
 
         $this->assertHasDriver('auth', 'web', Fluent::class);
     }
@@ -138,7 +138,7 @@ class InteractsWithServiceProviderTest extends TestCase
         $this->app->bind('foo', fn () => 'bar');
 
         $this->expectException(AssertionFailedError::class);
-        $this->expectExceptionMessage("The 'foo' is registered as a shared instance in the Service Container.");
+        $this->expectExceptionMessage("The 'foo' is not registered as a shared instance in the Service Container.");
 
         $this->assertHasSingletons('foo');
     }
@@ -211,7 +211,7 @@ class InteractsWithServiceProviderTest extends TestCase
     public function test_assert_has_listeners_errors_with_no_listeners(): void
     {
         $this->expectException(AssertionFailedError::class);
-        $this->expectExceptionMessage('The is no listeners registered for the [Illuminate\Auth\Events\Login] event.');
+        $this->expectExceptionMessage('There are no listeners registered for the [Illuminate\Auth\Events\Login] event.');
 
         $this->assertHasListeners(Login::class);
     }
@@ -633,7 +633,7 @@ class InteractsWithServiceProviderTest extends TestCase
         });
 
         $this->expectException(AssertionFailedError::class);
-        $this->expectExceptionMessage("There is no route not named 'invalid'.");
+        $this->expectExceptionMessage("There is no route named 'invalid'.");
 
         $this->assertRouteByName('invalid');
     }
