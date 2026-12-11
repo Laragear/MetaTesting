@@ -106,6 +106,28 @@ class InteractsWithEloquentBuilderTest extends TestCase
         $this->expectNotToPerformAssertions();
     }
 
+    public function test_unmock_forgets_the_pending_builder_mock(): void
+    {
+        $this->mockQueryFor(User::class);
+
+        User::query();
+
+        $this->unmockQueryFor(User::class);
+
+        $reflection = new ReflectionClass(User::class);
+        $reflection->setStaticPropertyValue('builder', PendingBuilderTestProxy::class);
+
+        try {
+            User::query();
+
+            static::fail('The stale builder mock was still returned.');
+        } catch (RuntimeException $e) {
+            static::assertSame('The Pending Builder Test was not set up for ['.User::class.'].', $e->getMessage());
+        } finally {
+            $reflection->setStaticPropertyValue('builder', Builder::class);
+        }
+    }
+
     public function test_unmocks_builder(): void
     {
         $this->mockQueryFor(User::class);
