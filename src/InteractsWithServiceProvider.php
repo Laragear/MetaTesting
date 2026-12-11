@@ -50,7 +50,7 @@ trait InteractsWithServiceProvider
         static::assertNotNull($instance, "The '$driver' for '$service' returns null.");
 
         if ($class) {
-            static::assertInstanceOf($class, $instance, "The the driver '$driver' is not an instance of '$class'.");
+            static::assertInstanceOf($class, $instance, "The driver '$driver' is not an instance of '$class'.");
         }
     }
 
@@ -79,7 +79,7 @@ trait InteractsWithServiceProvider
             static::assertThat(
                 $this->app->isShared($service),
                 static::isTrue(),
-                "The '$service' is registered as a shared instance in the Service Container.",
+                "The '$service' is not registered as a shared instance in the Service Container.",
             );
         }
     }
@@ -251,7 +251,7 @@ trait InteractsWithServiceProvider
     {
         $route = $this->app->make('router')->getRoutes()->getByName($name);
 
-        static::assertNotNull($route, "There is no route not named '$name'.");
+        static::assertNotNull($route, "There is no route named '$name'.");
 
         return $route;
     }
@@ -465,7 +465,7 @@ trait InteractsWithServiceProvider
     {
         $list = $this->app->make('events')->getRawListeners();
 
-        static::assertNotEmpty($list[$event] ?? null, "The is no listeners registered for the [$event] event.");
+        static::assertNotEmpty($list[$event] ?? null, "There are no listeners registered for the [$event] event.");
 
         foreach ($listeners as $listener) {
             static::assertContains(
