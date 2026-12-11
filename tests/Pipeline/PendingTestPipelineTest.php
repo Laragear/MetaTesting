@@ -147,7 +147,7 @@ class PendingTestPipelineTest extends TestCase
 
         $pending->assertHasPipe(TestingPipeFirst::class);
         $pending->assertVia();
-        $pending->isolatePipe(TestingPipeFirst::class);
+        $pending->isolatePipe(TestingPipeFirst::class)->assertPipes([TestingPipeFirst::class.':foo,bar']);
     }
 
     public function test_assert_has_pipe_fails_if_pipe_missing(): void

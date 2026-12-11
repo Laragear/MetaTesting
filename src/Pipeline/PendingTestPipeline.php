@@ -20,8 +20,8 @@ use ReflectionObject;
 use ReflectionProperty;
 
 use function array_map;
+use function array_search;
 use function get_class;
-use function in_array;
 use function is_string;
 use function tap;
 
@@ -145,11 +145,14 @@ class PendingTestPipeline
      */
     public function isolatePipe(string $pipe): static
     {
-        if (! in_array($pipe, $this->pipesWithoutParameters(), true)) {
+        $key = array_search($pipe, $this->pipesWithoutParameters(), true);
+
+        if ($key === false) {
             PHPUnit::fail("The pipe [$pipe] is not set in the pipeline array.");
         }
 
-        $this->pipeline->through([$pipe]);
+        // Use the pipe as it was set, so it keeps its arguments.
+        $this->pipeline->through([$this->pipes()[$key]]);
 
         return $this;
     }
