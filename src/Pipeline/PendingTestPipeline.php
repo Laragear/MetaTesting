@@ -131,7 +131,7 @@ class PendingTestPipeline
     {
         return array_map(
             static function (mixed $pipe): mixed {
-                return is_string($pipe) ? Str::after($pipe, ':') : $pipe;
+                return is_string($pipe) ? Str::before($pipe, ':') : $pipe;
             },
             $this->pipes()
         );

@@ -138,6 +138,18 @@ class PendingTestPipelineTest extends TestCase
         $pending->assertHasPipe(TestingPipeFirst::class);
     }
 
+    public function test_pipes_with_parameters_are_matched_by_class(): void
+    {
+        $pending = new PendingTestPipeline($this->app, new PendingTestPipelineTestInstance($this->app, [
+            TestingPipeFirst::class.':foo,bar',
+            TestingPipeSecond::class,
+        ]));
+
+        $pending->assertHasPipe(TestingPipeFirst::class);
+        $pending->assertVia();
+        $pending->isolatePipe(TestingPipeFirst::class);
+    }
+
     public function test_assert_has_pipe_fails_if_pipe_missing(): void
     {
         $pending = new PendingTestPipeline($this->app, new PendingTestPipelineTestInstance($this->app, [
